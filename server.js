@@ -122,14 +122,17 @@ bot.on('message', async (ctx) => {
 });
 
 // Webhook wiring (must be registered BEFORE any body parsers; Telegraf parses body itself)
+// Webhook wiring (must be registered BEFORE any body parsers; Telegraf parses body itself)
 if (USE_WEBHOOK) {
   if (!PUBLIC_BASE_URL) {
     console.error('❌ USE_WEBHOOK=true but no PUBLIC_BASE_URL (set WEBAPP_URL or use Render web service with RENDER_EXTERNAL_URL)');
     process.exit(1);
   }
-  const webhookUrl = new URL(WEBHOOK_PATH.replace(/^\//, ''), PUBLIC_BASE_URL).toString(); // base already ends with /
-  // Mount webhook route
-  app.use(WEBHOOK_PATH, bot.webhookCallback(WEBHOOK_PATH));
+
+  const webhookUrl = new URL(WEBHOOK_PATH.replace(/^\//, ''), PUBLIC_BASE_URL).toString();
+
+  // ✅ ОСТАВЬ ТОЛЬКО ЭТО
+  app.post(WEBHOOK_PATH, bot.webhookCallback(WEBHOOK_PATH));
 
   // Also serve static assets
   app.use(express.static('public'));
@@ -147,21 +150,7 @@ if (USE_WEBHOOK) {
     }
   });
 
-  // Graceful shutdown
-  process.once('SIGINT', () => bot.stop('SIGINT'));
-  process.once('SIGTERM', () => bot.stop('SIGTERM'));
-} else {
-  // Long polling mode
-  app.use(express.static('public'));
-
-  app.listen(PORT, () => {
-    console.log(`🌐 Web server running on port ${PORT}`);
-  });
-
-  bot.launch()
-    .then(() => console.log('🤖 Bot launched (long polling)'))
-    .catch((e) => console.error('❌ Bot launch error:', e));
-
   process.once('SIGINT', () => bot.stop('SIGINT'));
   process.once('SIGTERM', () => bot.stop('SIGTERM'));
 }
+
