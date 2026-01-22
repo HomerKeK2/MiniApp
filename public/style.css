@@ -1,0 +1,115 @@
+:root{
+  --bg: #0f1115;
+  --fg: #e8e8ea;
+  --muted:#a6a6ad;
+  --card:#171a21;
+  --stroke:#2a2f3a;
+  --accent:#4da3ff;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.wrap{
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px;
+  display:flex;
+  flex-direction:column;
+  gap: 12px;
+}
+
+.top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 12px;
+}
+.title{ font-size: 22px; font-weight: 800; }
+.scores{ display:flex; gap: 12px; color: var(--muted); font-size: 14px; }
+.scores b{ color: var(--fg); }
+
+.board{
+  position:relative;
+  background: color-mix(in srgb, var(--card) 90%, black 10%);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+canvas{
+  width: 100%;
+  height: auto;
+  display:block;
+  border-radius: 12px;
+  background: #0b0d12;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+}
+
+.dpad{
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+  width: 220px;
+}
+.dpad .row{
+  display:flex;
+  gap: 8px;
+  justify-content:space-between;
+}
+button{
+  border: 1px solid var(--stroke);
+  background: var(--card);
+  color: var(--fg);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor:pointer;
+}
+button:active{ transform: translateY(1px); }
+button.primary{
+  background: color-mix(in srgb, var(--accent) 35%, var(--card) 65%);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--stroke) 45%);
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 14px;
+}
+.overlay.hidden{ display:none; }
+
+.card{
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 14px;
+}
+.over-title{ font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+.over-score{ color: var(--muted); margin-bottom: 12px; }
+.over-score b{ color: var(--fg); }
+
+.btns{
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hint{ color: var(--muted); font-size: 12px; line-height: 1.35; }

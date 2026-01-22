@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Змейка — Telegram Mini App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="title">🐍 Змейка</div>
+      <div class="scores">
+        <span>Счёт: <b id="score">0</b></span>
+        <span>Лучший: <b id="best">0</b></span>
+      </div>
+    </header>
+
+    <main class="board">
+      <canvas id="game" width="320" height="320"></canvas>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="card">
+          <div class="over-title">Игра окончена</div>
+          <div class="over-score">Счёт: <b id="finalScore">0</b></div>
+          <div class="btns">
+            <button id="restartBtn">Сыграть ещё</button>
+            <button id="sendBtn" class="primary">Отправить результат</button>
+            <button id="closeBtn">Закрыть</button>
+          </div>
+          <div class="hint">
+            Подсказка: стрелки / WASD / свайпы / кнопки.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls">
+      <div class="dpad">
+        <button data-dir="up">▲</button>
+        <div class="row">
+          <button data-dir="left">◀</button>
+          <button data-dir="down">▼</button>
+          <button data-dir="right">▶</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
